@@ -72,6 +72,10 @@ public class Login extends AppCompatActivity
                 if(u != null && u.getPass().equals(pass))
                 {
                     Log.d("Login", "Success!");
+                    et_v_email.setText("");
+                    et_v_pass.setText("");
+                    CurrentUser.loggedInUser = u;
+                    startActivity(new Intent(Login.this, MainMenu.class));
                 }
 
             }

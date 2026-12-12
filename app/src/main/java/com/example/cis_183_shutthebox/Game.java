@@ -12,10 +12,15 @@ public class Game
 
     }
 
-    //Overloaded Constructor
+    //Overloaded Constructors
     public Game(int i, String u, int s)
     {
         id = i;
+        userEmail = u;
+        score = s;
+    }
+    public Game(String u, int s)
+    {
         userEmail = u;
         score = s;
     }

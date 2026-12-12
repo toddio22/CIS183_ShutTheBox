@@ -12,6 +12,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+
 public class MainActivity extends AppCompatActivity
 {
     DatabaseHelper db;
@@ -43,6 +45,14 @@ public class MainActivity extends AppCompatActivity
 
         //function calls
         setButtonOnClickListeners();
+
+        //testing
+        ArrayList<Game> games = db.getAllGames();
+        for(Game g : games)
+        {
+            Log.d("GAME", g.getUserEmail());
+            Log.d("GAME", String.valueOf(g.getScore()));
+        }
     }
 
 

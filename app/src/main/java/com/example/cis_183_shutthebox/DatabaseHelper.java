@@ -5,6 +5,9 @@ import android.database.Cursor;
 import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.util.Log;
+
+import java.util.ArrayList;
 
 public class DatabaseHelper extends SQLiteOpenHelper
 {
@@ -40,6 +43,7 @@ public class DatabaseHelper extends SQLiteOpenHelper
         return games_table_name;
     }
 
+    //user functions
     public void addUserToDB(User u)
     {
         //get writeable database instance
@@ -75,6 +79,44 @@ public class DatabaseHelper extends SQLiteOpenHelper
         return null;
     }
 
+    //game functions
+    public void addGameToDB(Game g)
+    {
+        //get writeable database instance
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        //sql insert statement
+        String insertGame = "INSERT INTO " + games_table_name + " (email, score) VALUES ('" + g.getUserEmail() + "', " + g.getScore() + ");";
+
+        Log.d("SQL", insertGame);
+        db.execSQL(insertGame);
+
+        db.close();
+    }
+
+    public ArrayList<Game> getAllGames()
+    {
+        //create arraylist
+        ArrayList<Game> games = new ArrayList<>();
+
+        //sql parsing
+        String selectStatement = "SELECT * FROM " + games_table_name;
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(selectStatement, null);
+
+        while(cursor.moveToNext())
+        {
+            int gameID = cursor.getInt(0);
+            String email = cursor.getString(1);
+            int score = cursor.getInt(2);
+
+            Game game = new Game(gameID, email, score);
+
+            games.add(game);
+        }
+
+        return games;
+    }
 
     public int countRecordsFromTable(String tableName)
     {
