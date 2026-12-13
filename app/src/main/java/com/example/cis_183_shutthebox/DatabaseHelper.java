@@ -6,6 +6,7 @@ import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
+import android.widget.ArrayAdapter;
 
 import java.util.ArrayList;
 
@@ -58,6 +59,23 @@ public class DatabaseHelper extends SQLiteOpenHelper
 
     }
 
+    public void updateUser(User u)
+    {
+        //data parse
+        String e = u.getEmail();
+        String f = u.getFname();
+        String l = u.getLname();
+        String p = u.getPass();
+
+        //sql
+        SQLiteDatabase db = this.getWritableDatabase();
+        String updateStatement = "UPDATE " + users_table_name + " SET fname = '" + f + "', lname = '" + l + "', password = '" + p + "' WHERE email = '" + e + "';";
+
+        db.execSQL(updateStatement);
+        db.close();
+
+    }
+
     public User getUserGivenEmail(String email)
     {
         String selectStatement = "SELECT * FROM " + users_table_name + " WHERE email = '" + email + "';";
@@ -77,6 +95,14 @@ public class DatabaseHelper extends SQLiteOpenHelper
         }
 
         return null;
+    }
+
+    public void deleteUserGivenEmail(String email)
+    {
+        String deleteStatement = "DELETE FROM " + users_table_name + " WHERE email = '" + email + "'";
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.execSQL(deleteStatement);
+        db.close();
     }
 
     //game functions
@@ -118,6 +144,31 @@ public class DatabaseHelper extends SQLiteOpenHelper
         return games;
     }
 
+    public ArrayList<Game> getGamesByEmail(String email)
+    {
+        //create arraylist
+        ArrayList<Game> games = new ArrayList<>();
+
+        //sql parsing
+        String selectStatement = "SELECT * FROM " + games_table_name + " WHERE email = '" + email + "';";
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(selectStatement, null);
+
+        while(cursor.moveToNext())
+        {
+            int gameID = cursor.getInt(0);
+            String uEmail = cursor.getString(1);
+            int score = cursor.getInt(2);
+
+            Game game = new Game(gameID, uEmail, score);
+
+            games.add(game);
+        }
+
+        return games;
+
+    }
+
     public int countRecordsFromTable(String tableName)
     {
         //get an instance of a readable database
@@ -129,4 +180,59 @@ public class DatabaseHelper extends SQLiteOpenHelper
 
         return numRows;
     }
+
+    public void deleteGamesGivenEmail(String email)
+    {
+        String deleteStatement = "DELETE FROM " + games_table_name + " WHERE email = '" + email + "'";
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.execSQL(deleteStatement);
+        db.close();
+    }
+
+    public ArrayList<Game> getGamesBest()
+    {
+        //create arraylist
+        ArrayList<Game> games = new ArrayList<>();
+
+        //sql parsing
+        String orderStatement = "SELECT * FROM " + games_table_name + " ORDER BY score ASC";
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(orderStatement, null);
+
+        while(cursor.moveToNext())
+        {
+            int gameID = cursor.getInt(0);
+            String email = cursor.getString(1);
+            int score = cursor.getInt(2);
+
+            Game game = new Game(gameID, email, score);
+            games.add(game);
+        }
+        return games;
+    }
+
+    public ArrayList<Game> getGamesWorst()
+    {
+        //create arraylist
+        ArrayList<Game> games = new ArrayList<>();
+
+        //sql parsing
+        String orderStatement = "SELECT * FROM " + games_table_name + " ORDER BY score DESC";
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(orderStatement, null);
+
+        while(cursor.moveToNext())
+        {
+            int gameID = cursor.getInt(0);
+            String email = cursor.getString(1);
+            int score = cursor.getInt(2);
+
+            Game game = new Game(gameID, email, score);
+            games.add(game);
+        }
+        return games;
+    }
+
+    //public void addDummyGames()
+
 }

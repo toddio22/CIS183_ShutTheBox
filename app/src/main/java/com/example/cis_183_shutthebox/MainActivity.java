@@ -1,4 +1,7 @@
 package com.example.cis_183_shutthebox;
+//Name: Todd Sachs
+//Date: 12-10-27
+//Desc: Shut the Box game app
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -47,12 +50,15 @@ public class MainActivity extends AppCompatActivity
         setButtonOnClickListeners();
 
         //testing
-        ArrayList<Game> games = db.getAllGames();
-        for(Game g : games)
-        {
-            Log.d("GAME", g.getUserEmail());
-            Log.d("GAME", String.valueOf(g.getScore()));
-        }
+//        ArrayList<Game> games = db.getAllGames();
+//        for(Game g : games)
+//        {
+//            Log.d("GAME", g.getUserEmail());
+//            Log.d("GAME", String.valueOf(g.getScore()));
+//        }
+
+
+
     }
 
 
@@ -77,4 +83,6 @@ public class MainActivity extends AppCompatActivity
         });
 
     }
+
+
 }
